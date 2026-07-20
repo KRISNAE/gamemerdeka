@@ -1,0 +1,22 @@
+CLOUDFLARE WORKERS BUILD SETTINGS
+
+Worker/project Cloudflare: gamemerdeka
+Root directory: kosongkan jika wrangler.jsonc ada di halaman utama repository.
+Jika semua file berada di dalam satu folder, isi Root directory dengan nama folder tersebut.
+Build command: kosong
+Deploy command: npx wrangler deploy --config ./wrangler.jsonc
+
+Pastikan struktur pada root directory:
+- wrangler.jsonc
+- package.json
+- src/worker.js
+- public/agent/index.html
+- public/member/index.html
+
+Link setelah deploy:
+https://gamemerdeka.<subdomain>.workers.dev/agent
+https://gamemerdeka.<subdomain>.workers.dev/member
+
+Login Agent:
+USER: ADMIN
+SANDI: 12345

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Terhubung — Balap Karung Merdeka</title>
+<style>
+:root{--purple:#5b00f4;--red:#e51b31;--dark:#0d0f17;--page:#f4f5f9;--panel:#fff;--line:#e5e7ee;--text:#252933;--muted:#7b8190;--green:#1b9660;--danger:#c83044;--gold:#d59f2b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;background:var(--page);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.app{min-height:100vh}.sidebar{position:fixed;z-index:20;inset:16px auto 16px 16px;width:255px;padding:19px 14px;border-radius:24px;background:linear-gradient(155deg,#07080e,#220062 68%,#4d0014);color:#fff;display:flex;flex-direction:column;box-shadow:0 25px 70px rgba(32,0,85,.25)}
+.brand{display:flex;align-items:center;justify-content:center;padding:0 4px 15px;border-bottom:1px solid rgba(255,255,255,.12)}.brand img{display:block;width:min(195px,100%);height:72px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.38))}.brand-role{padding:10px 8px 0;text-align:center;color:#f1cf64;font-size:8px;font-weight:900;letter-spacing:.2em}
+nav{display:grid;gap:7px;margin-top:20px}.nav-btn{width:100%;min-height:47px;padding:0 13px;border:0;border-radius:12px;background:transparent;color:#dedce8;display:flex;align-items:center;gap:11px;text-align:left}.nav-btn.active,.nav-btn:hover{background:linear-gradient(135deg,var(--purple),var(--red));color:#fff}
+.sidebar-foot{margin-top:auto;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.07);display:grid}.sidebar-foot small{font-size:8px;color:#aaa5b8;letter-spacing:.12em}.sidebar-foot strong{margin-top:6px;font-size:12px}
+.main{margin-left:286px;padding:18px 28px 50px}.topbar{position:sticky;z-index:10;top:9px;min-height:68px;padding:0 20px;border:1px solid rgba(255,255,255,.78);border-radius:18px;background:rgba(255,255,255,.87);backdrop-filter:blur(18px);display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(30,35,55,.07)}.topbar small{display:block;font-size:8px;letter-spacing:.13em;color:var(--muted)}.topbar strong{display:block;margin-top:3px}.online{margin-left:auto;padding:8px 11px;border-radius:999px;background:#e7f7ef;color:#177b50;font-size:9px;font-weight:900}
+.page{display:none;padding-top:27px}.page.active{display:block}.heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.heading h1{margin:0;font-size:30px}.heading p,.panel p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff}.metric small{font-size:9px;letter-spacing:.11em;color:var(--muted);font-weight:800}.metric strong{display:block;margin-top:13px;font-size:29px}.metric span{display:block;margin-top:4px;color:#969ba9;font-size:10px}
+.panel{margin-top:15px;padding:20px;border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:0 8px 25px rgba(30,35,55,.04)}.panel h2{margin:0;font-size:19px}.grid2{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(320px,.7fr);gap:15px}.grid2>.panel{margin-top:0}
+label{display:grid;gap:7px;color:#555b68;font-size:10px;font-weight:800;letter-spacing:.05em}input,select{width:100%;padding:12px;border:1px solid #dfe2e9;border-radius:10px;background:#fff;color:#252932;outline:none}input:focus,select:focus{border-color:#916ce4;box-shadow:0 0 0 3px rgba(91,0,244,.08)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.primary{width:100%;padding:13px 18px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--red));color:#fff;font-weight:900;letter-spacing:.04em}.secondary{padding:11px 15px;border:1px solid #dce0e8;border-radius:10px;background:#fff;color:#4e5361;font-size:10px;font-weight:900}
+.success{margin-top:15px;padding:17px;border:1px solid #d6eddf;border-radius:14px;background:#f3fbf6;display:grid;text-align:center}.success small{font-size:8px;color:#6e8878;letter-spacing:.12em}.success strong{margin-top:5px;font-size:22px;color:#177c50}.success span{margin-top:4px;font-size:11px;color:#6b756f}
+.table-wrap{overflow:auto}table{width:100%;min-width:760px;border-collapse:collapse}th,td{padding:12px 10px;border-bottom:1px solid #eceef3;text-align:left;font-size:11px}th{font-size:9px;color:#777d8a;letter-spacing:.07em}td strong{display:block}td small{display:block;margin-top:3px;color:#9398a5}
+.pill{display:inline-flex;padding:6px 8px;border-radius:999px;font-size:8px;font-weight:900}.active-pill,.paid{background:#e3f6eb;color:#188257}.inactive,.rejected{background:#fde7ea;color:#ba2d41}.waiting{background:#fff3d8;color:#986900}
+.action{padding:7px 9px;border:1px solid #dfe2e8;border-radius:8px;background:#fff;font-size:8px;font-weight:900;margin:2px}.action.danger{color:#c62c40}
+.rank-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:14px;border-bottom:1px solid var(--line)}.rank-head-badge{padding:10px 13px;border:1px solid #e0d7f7;border-radius:13px;background:#f8f5ff;text-align:right}.rank-head-badge small{font-size:8px;color:#7f6b9b}.rank-head-badge strong{display:block;margin-top:4px;font-size:18px;color:#5a00c8}
+.rank-rows{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:12px;margin-top:14px}.rank-row{position:relative;display:grid;grid-template-columns:64px 1fr;gap:13px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff,#faf8ff)}.rank-medal{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#5b00f4,#e51b31);color:#fff;font-size:21px;font-weight:950;box-shadow:0 9px 22px rgba(91,0,244,.18)}.rank-row label{font-size:9px}.rank-row input{margin-top:2px;font-size:16px;font-weight:900}
+.note{margin:14px 0;padding:12px;border:1px solid #dbe5f5;border-radius:12px;background:#f5f8fd;color:#6f7a8a;font-size:10px;line-height:1.6}.toast{position:fixed;z-index:100;left:50%;bottom:24px;max-width:430px;padding:13px 18px;border-radius:12px;background:#151720;color:#fff;font-size:11px;opacity:0;pointer-events:none;transform:translate(-50%,15px);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){.metrics{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}@media(max-width:760px){.brand img{width:170px;height:62px}.sidebar{position:relative;inset:auto;width:auto;margin:10px}.main{margin-left:0;padding:10px}nav{grid-template-columns:1fr 1fr}.sidebar-foot{display:none}.metrics{grid-template-columns:1fr}.rank-rows{grid-template-columns:1fr}}@media(max-width:520px){.form-grid{grid-template-columns:1fr}.rank-row{grid-template-columns:52px 1fr}.rank-medal{width:48px;height:48px}}
+
+.admin-login{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 70% 20%,rgba(91,0,244,.28),transparent 34%),linear-gradient(145deg,#07080e,#16072d 60%,#3b0716)}
+.admin-login-card{width:min(430px,100%);padding:30px;border:1px solid rgba(255,255,255,.14);border-radius:25px;background:rgba(13,15,24,.92);box-shadow:0 30px 90px rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(18px)}
+.admin-login-logo{display:block;width:220px;height:76px;margin:0 auto 18px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.42))}
+.admin-login-card h1{margin:0;text-align:center;font-size:28px}.admin-login-card>p{margin:8px 0 23px;text-align:center;color:#aeb2c1;font-size:12px}
+.admin-login-card label{margin-top:12px;color:#ddd}.admin-login-card input{border-color:#323544;background:#0a0d15;color:#fff;text-transform:none}
+.admin-login-card .primary{margin-top:18px}.admin-login-error{margin-top:12px;padding:11px;border:1px solid rgba(255,75,97,.25);border-radius:10px;background:rgba(172,20,42,.18);color:#ffb5bf;font-size:11px;text-align:center}
+body.agent-locked .app{display:none}.logout{margin-left:8px;padding:8px 11px;border:1px solid #eadce0;border-radius:999px;background:#fff;color:#b1263d;font-size:9px;font-weight:900}
+@media(max-width:520px){.admin-login-card{padding:23px}.admin-login-logo{width:190px;height:66px}}
+
+</style>
+</head>
+<body class="agent-locked">
+<section class="admin-login" id="adminLogin">
+  <form class="admin-login-card" id="adminLoginForm">
+    <img class="admin-login-logo" src="http://plcl.me/images/Cz2Ut.gif" alt="CERIABET">
+    <h1>Login Agent Admin</h1>
+    <p>Masukkan akun admin untuk membuka Control Center.</p>
+    <label>USER ADMIN<input id="adminUser" autocomplete="username" placeholder="Masukkan user"></label>
+    <label>SANDI<input id="adminPass" type="password" autocomplete="current-password" placeholder="Masukkan sandi"></label>
+    <button class="primary" id="adminLoginBtn" type="submit">MASUK KE AGENT</button>
+    <div class="admin-login-error hidden" id="adminLoginError"></div>
+  </form>
+</section>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img src="http://plcl.me/images/Cz2Ut.gif" alt="CERIABET" onerror="this.onerror=null;this.src=this.dataset.remoteLogo"></div><div class="brand-role">AGENT CONTROL CENTER</div>
+  <nav>
+    <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav-btn" data-page="tickets">🎟 Input Tiket</button>
+    <button class="nav-btn" data-page="members">♟ Data Member</button>
+    <button class="nav-btn" data-page="bonuses">♛ Hadiah Juara</button>
+    <button class="nav-btn" data-page="results">🏁 Hasil & Claim</button>
+  </nav>
+  <div class="sidebar-foot"><small>MODE PREVIEW</small><strong>Terhubung ke Member Site melalui database Cloudflare.</strong></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><small>CERIABET MINI GAME CLOUD</small><strong id="pageTitle">Dashboard</strong></div><span class="online" id="connectionStatus">● CLOUD TERHUBUNG</span><button class="logout" id="logoutBtn">KELUAR</button></header>
+
+<section class="page active" data-content="dashboard">
+  <div class="heading"><div><h1>Dashboard</h1><p>Ringkasan tiket, hasil, dan claim dari Preview Member.</p></div><button class="secondary" id="refreshDashboard">MUAT ULANG</button></div>
+  <div class="metrics">
+    <article class="metric"><small>ID MEMBER</small><strong id="mMembers">0</strong><span>Terdaftar di Agent</span></article>
+    <article class="metric"><small>TIKET TERSEDIA</small><strong id="mTickets">0</strong><span>Siap digunakan</span></article>
+    <article class="metric"><small>GAME SELESAI</small><strong id="mGames">0</strong><span>Total permainan</span></article>
+    <article class="metric"><small>CLAIM MENUNGGU</small><strong id="mClaims">0</strong><span>Perlu diproses</span></article>
+  </div>
+  <div class="panel"><h2>Hasil Terbaru</h2><p>Hasil dari Preview Member akan muncul di sini.</p><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>POSISI</th><th>HADIAH</th><th>KETERANGAN</th><th>CLAIM</th></tr></thead><tbody id="recentBody"></tbody></table></div></div>
+</section>
+
+<section class="page" data-content="tickets">
+  <div class="heading"><div><h1>Input Tiket</h1><p>Masukkan ID dan tiket. Tidak ada kode akses.</p></div></div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Tambahkan Tiket</h2><p>ID baru otomatis dibuat saat pertama kali disimpan.</p>
+      <label>ID MEMBER<input id="memberIdInput" placeholder="Contoh: MEMBER001"></label>
+      <div class="form-grid">
+        <label>JUMLAH TIKET<input id="ticketInput" type="number" min="1" value="1"></label>
+        <label>MODE<select id="ticketMode"><option value="add">TAMBAHKAN</option><option value="set">ATUR TOTAL</option></select></label>
+      </div>
+      <button class="primary" id="saveTicket">SIMPAN TIKET MEMBER</button>
+      <div class="success hidden" id="ticketSuccess"><small>TIKET BERHASIL DIPROSES</small><strong id="successId">MEMBER001</strong><span id="successTotal">Total tiket: 1</span></div>
+    </div>
+    <div class="panel"><h2>Cara Mencoba</h2><p>Buka preview Member di tab lain. Input ID yang sama dan mulai bermain.</p><div class="note">Agent dan Member memakai database Cloudflare yang sama. Tiket dan hasil dapat tersinkron walaupun dibuka dari perangkat yang berbeda.</div></div>
+  </div>
+</section>
+
+<section class="page" data-content="members">
+  <div class="heading"><div><h1>Data Member</h1><p>Daftar ID dan tiket yang tersedia.</p></div></div>
+  <div class="panel"><input id="memberSearch" placeholder="Cari ID member"><div class="table-wrap"><table><thead><tr><th>ID MEMBER</th><th>TIKET</th><th>GAME</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="memberBody"></tbody></table></div></div>
+</section>
+
+<section class="page" data-content="bonuses">
+  <div class="heading"><div><h1>Hadiah Berdasarkan Juara</h1><p>Atur nominal hadiah tetap untuk Juara 1, Juara 2, Juara 3, dan Juara 4.</p></div></div>
+  <div class="panel">
+    <div class="rank-head"><div><h2>Pengaturan Hadiah Peringkat</h2><p>Tidak menggunakan persentase atau pengundian bonus. Hadiah otomatis mengikuti posisi akhir member.</p></div><div class="rank-head-badge"><small>SISTEM HADIAH</small><strong>JUARA 1–4</strong></div></div>
+    <div class="rank-rows" id="rankRewardRows"></div>
+    <div class="note">Contoh: jika member finis sebagai Juara 2, sistem otomatis memberikan nominal yang diatur pada kolom Juara 2.</div>
+    <button class="primary" id="saveRankRewards">SIMPAN HADIAH JUARA</button>
+  </div>
+</section>
+
+<section class="page" data-content="results">
+  <div class="heading"><div><h1>Hasil & Claim</h1><p>Proses hasil dari Preview Member.</p></div></div>
+  <div class="panel"><input id="resultSearch" placeholder="Cari ID member"><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>POSISI</th><th>HADIAH</th><th>KETERANGAN</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="resultBody"></tbody></table></div></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const defaults={members:{},results:[],rankRewards:[{position:1,label:"JUARA 1",amount:15000},{position:2,label:"JUARA 2",amount:10000},{position:3,label:"JUARA 3",amount:5000},{position:4,label:"JUARA 4",amount:0}]};
+  let data=normalizeData(), toastTimer=0, token=sessionStorage.getItem("ceriabet_admin_token")||"", polling=null;
+
+  function normalizeData(source={}){
+    const merged={...structuredClone(defaults),...source};
+    merged.members=merged.members&&typeof merged.members==="object"?merged.members:{};
+    merged.results=Array.isArray(merged.results)?merged.results:[];
+    if(!Array.isArray(merged.rankRewards)||merged.rankRewards.length!==4)merged.rankRewards=structuredClone(defaults.rankRewards);
+    merged.rankRewards=[1,2,3,4].map(position=>{
+      const found=merged.rankRewards.find(r=>Number(r.position)===position)||defaults.rankRewards[position-1];
+      return {position,label:`JUARA ${position}`,amount:Math.max(0,Number(found.amount||0))};
+    });
+    return merged;
+  }
+  async function api(path,{method="GET",body,auth=true}={}){
+    const headers={"Accept":"application/json"};
+    if(body!==undefined)headers["Content-Type"]="application/json";
+    if(auth&&token)headers.Authorization=`Bearer ${token}`;
+    const res=await fetch(`/api${path}`,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+    let payload={};try{payload=await res.json()}catch{}
+    if(res.status===401){lockAgent("Sesi admin berakhir. Silakan login kembali.");throw new Error(payload.error||"Sesi berakhir")}
+    if(!res.ok)throw new Error(payload.error||"Permintaan gagal")
+    return payload;
+  }
+  function money(v){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v||0))}
+  function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+  function toast(m){clearTimeout(toastTimer);const t=$("#toast");t.textContent=m;t.classList.add("show");toastTimer=setTimeout(()=>t.classList.remove("show"),2300)}
+  function pill(status){if(status==="ACTIVE"||status==="SUDAH DIBAYAR")return "pill active-pill";if(status==="INACTIVE"||status==="DITOLAK")return "pill inactive";return "pill waiting"}
+  function showLoginError(message=""){const el=$("#adminLoginError");el.textContent=message;el.classList.toggle("hidden",!message)}
+  function unlockAgent(){document.body.classList.remove("agent-locked");$("#adminLogin").classList.add("hidden");showLoginError("")}
+  function lockAgent(message=""){token="";sessionStorage.removeItem("ceriabet_admin_token");clearInterval(polling);document.body.classList.add("agent-locked");$("#adminLogin").classList.remove("hidden");showLoginError(message)}
+
+  async function sync({silent=false}={}){
+    try{
+      const payload=await api("/state",{auth:false});
+      data=normalizeData(payload.state);
+      if(!["INPUT","SELECT"].includes(document.activeElement?.tagName))renderAll();
+      $("#connectionStatus").textContent="● CLOUD TERHUBUNG";
+      $("#connectionStatus").style.cssText="";
+    }catch(error){
+      $("#connectionStatus").textContent="● KONEKSI TERPUTUS";
+      $("#connectionStatus").style.background="#fde7ea";$("#connectionStatus").style.color="#ba2d41";
+      if(!silent)toast(error.message);
+    }
+  }
+  async function mutate(path,body,success){
+    try{const payload=await api(path,{method:"POST",body});if(payload.state)data=normalizeData(payload.state);renderAll();if(success)toast(success);return payload}catch(error){toast(error.message);throw error}
+  }
+
+  function setPage(name){$$('[data-page]').forEach(b=>b.classList.toggle("active",b.dataset.page===name));$$('.page').forEach(p=>p.classList.toggle("active",p.dataset.content===name));$("#pageTitle").textContent=$(`[data-page="${name}"]`).textContent.trim();renderAll()}
+  $$('[data-page]').forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+
+  function renderDashboard(){
+    const members=Object.values(data.members);
+    $("#mMembers").textContent=members.length;$("#mTickets").textContent=members.reduce((s,m)=>s+Number(m.tickets||0),0);$("#mGames").textContent=data.results.length;$("#mClaims").textContent=data.results.filter(r=>r.claim==="MENUNGGU CLAIM").length;
+    $("#recentBody").innerHTML=data.results.length?data.results.slice().reverse().slice(0,8).map(r=>`<tr><td><strong>${esc(r.memberId)}</strong></td><td>${r.position}/4</td><td>${money(r.reward)}</td><td>${esc(r.rankLabel||`JUARA ${r.position}`)}</td><td><span class="${pill(r.claim)}">${esc(r.claim)}</span></td></tr>`).join(""):'<tr><td colspan="5">Belum ada hasil permainan.</td></tr>';
+  }
+  function renderMembers(){
+    const q=$("#memberSearch").value.trim().toUpperCase(),members=Object.values(data.members).filter(m=>!q||m.id.includes(q));
+    $("#memberBody").innerHTML=members.length?members.map(m=>`<tr><td><strong>${esc(m.id)}</strong></td><td>${m.tickets}</td><td>${m.games||0}</td><td><span class="${pill(m.status)}">${m.status}</span></td><td><button class="action" data-add="${esc(m.id)}">+ TIKET</button><button class="action" data-zero="${esc(m.id)}">HABISKAN</button><button class="action danger" data-toggle="${esc(m.id)}">${m.status==="ACTIVE"?"NONAKTIFKAN":"AKTIFKAN"}</button></td></tr>`).join(""):'<tr><td colspan="5">Belum ada ID member.</td></tr>';
+    $$('[data-add]').forEach(b=>b.onclick=()=>{setPage("tickets");$("#memberIdInput").value=b.dataset.add;$("#ticketInput").focus()});
+    $$('[data-zero]').forEach(b=>b.onclick=()=>mutate("/admin/member",{id:b.dataset.zero,action:"zero"},"Tiket dihabiskan."));
+    $$('[data-toggle]').forEach(b=>b.onclick=()=>mutate("/admin/member",{id:b.dataset.toggle,action:"toggle"},"Status member diperbarui."));
+  }
+  function renderResults(){
+    const q=$("#resultSearch").value.trim().toUpperCase(),rows=data.results.map((r,i)=>({...r,index:i})).filter(r=>!q||r.memberId.includes(q));
+    $("#resultBody").innerHTML=rows.length?rows.slice().reverse().map(r=>`<tr><td>${esc(r.memberId)}</td><td>${r.position}/4</td><td>${money(r.reward)}</td><td>${esc(r.rankLabel||`JUARA ${r.position}`)}</td><td><span class="${pill(r.claim)}">${esc(r.claim)}</span></td><td><button class="action" data-pay="${r.index}">BAYAR</button><button class="action danger" data-reject="${r.index}">TOLAK</button></td></tr>`).join(""):'<tr><td colspan="6">Belum ada hasil.</td></tr>';
+    $$('[data-pay]').forEach(b=>b.onclick=()=>mutate("/admin/result",{index:Number(b.dataset.pay),claim:"SUDAH DIBAYAR"},"Claim ditandai sudah dibayar."));
+    $$('[data-reject]').forEach(b=>b.onclick=()=>mutate("/admin/result",{index:Number(b.dataset.reject),claim:"DITOLAK"},"Claim ditolak."));
+  }
+  function renderRankRewards(){$("#rankRewardRows").innerHTML=data.rankRewards.map(item=>`<div class="rank-row" data-position="${item.position}"><div class="rank-medal">${item.position}</div><label>${item.label} — NOMINAL HADIAH<input class="rank-amount" type="number" min="0" step="1000" value="${Number(item.amount||0)}"></label></div>`).join("")}
+  function renderAll(){renderDashboard();renderMembers();renderResults();renderRankRewards()}
+
+  $("#saveTicket").onclick=async()=>{
+    const id=$("#memberIdInput").value.trim().toUpperCase(),amount=Math.max(1,Number($("#ticketInput").value||1)),mode=$("#ticketMode").value;
+    if(!/^[A-Z0-9_-]{3,40}$/.test(id))return toast("ID member tidak valid.");
+    try{const payload=await mutate("/admin/ticket",{id,amount,mode},"Tiket berhasil disimpan.");const member=payload.member||data.members[id];$("#successId").textContent=id;$("#successTotal").textContent=`Total tiket: ${member?.tickets||0}`;$("#ticketSuccess").classList.remove("hidden")}catch{}
+  };
+  $("#saveRankRewards").onclick=()=>mutate("/admin/rewards",{rankRewards:$$('.rank-row').map(row=>{const position=Number(row.dataset.position);return {position,label:`JUARA ${position}`,amount:Math.max(0,Number(row.querySelector('.rank-amount').value||0))}})},"Hadiah Juara 1–4 berhasil disimpan.");
+  $("#memberSearch").oninput=renderMembers;$("#resultSearch").oninput=renderResults;$("#refreshDashboard").onclick=()=>sync();
+
+  $("#adminLoginForm").onsubmit=async event=>{
+    event.preventDefault();showLoginError("");const button=$("#adminLoginBtn");button.disabled=true;button.textContent="MEMERIKSA...";
+    try{const payload=await api("/admin/login",{method:"POST",body:{username:$("#adminUser").value.trim(),password:$("#adminPass").value},auth:false});token=payload.token;sessionStorage.setItem("ceriabet_admin_token",token);unlockAgent();await sync();polling=setInterval(()=>sync({silent:true}),4000)}catch(error){showLoginError(error.message)}finally{button.disabled=false;button.textContent="MASUK KE AGENT"}
+  };
+  $("#logoutBtn").onclick=async()=>{try{await api("/admin/logout",{method:"POST",body:{}})}catch{}lockAgent("")};
+
+  (async()=>{
+    if(!token)return lockAgent("");
+    try{await api("/admin/check");unlockAgent();await sync();polling=setInterval(()=>sync({silent:true}),4000)}catch{lockAgent("Silakan login kembali.")}
+  })();
+})();
+</script>
+</body>
+</html>
